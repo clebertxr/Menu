@@ -6,7 +6,7 @@ const products = [
         "price": 25.00,
         "category": "Bolos médios",
         images: [
-            "/Menu/Bolu/img/Bolo de chocolate mesclado/1.jpg"
+            "/Menu/Bolu/img/cenoura-com-chocolate-destaque.png"
         ]
     },
     {
@@ -319,7 +319,12 @@ function refreshIcons() {
 
 document.addEventListener('DOMContentLoaded', () => {
     products.forEach(product => {
-        product.images = product.images.map(image => image.replace('/Menu/Bolu/', './'));
+        product.images = product.images.map(image => {
+            const localImage = image.replace('/Menu/Bolu/', './');
+            return localImage.endsWith('/sem foto.png')
+                ? './img/menu-bolos-sem-foto.png'
+                : localImage;
+        });
     });
     renderCategories();
     renderProducts();
@@ -383,7 +388,7 @@ function renderProducts() {
                                 <span class="product-price">R$ ${product.price.toFixed(2)}</span>
                             </div>
                             <p class="product-description">${product.description}</p>
-                            <button type="button" onclick="openProductDetails(${product.id})" class="add-button">
+                            <button type="button" onclick="addToCart(${product.id}, 1, '')" class="add-button" aria-label="Adicionar ${product.name} ao pedido">
                                 <i data-lucide="plus"></i>
                                 <span>Adicionar</span>
                             </button>
@@ -486,9 +491,20 @@ function addToCart(productId, quantity, observation) {
 
 function showToast(message) {
     const toast = document.getElementById('toast');
-    toast.innerText = message;
-    toast.className = "show";
-    setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    document.getElementById('toast-message').innerText = message;
+    document.getElementById('toast-total').innerText = `Total do pedido: R$ ${total.toFixed(2)}`;
+    toast.classList.add('show');
+    refreshIcons();
+}
+
+function dismissToast() {
+    document.getElementById('toast').classList.remove('show');
+}
+
+function finishShopping() {
+    dismissToast();
+    toggleCart(true);
 }
 
 function removeFromCart(cartId) {
@@ -508,6 +524,7 @@ function updateCartQuantity(cartId, delta) {
 function toggleCart(show) {
     const modal = document.getElementById('cart-modal');
     if (show) {
+        dismissToast();
         modal.classList.remove('hidden');
         updateCartUI();
     } else {

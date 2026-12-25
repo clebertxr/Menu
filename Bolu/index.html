@@ -146,7 +146,16 @@
         </aside>
     </div>
 
-    <div id="toast">Item adicionado ao carrinho!</div>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-summary">
+            <strong id="toast-message"></strong>
+            <span id="toast-total"></span>
+        </div>
+        <div class="toast-actions">
+            <button type="button" class="toast-continue" onclick="dismissToast()">Continuar comprando</button>
+            <button type="button" class="toast-finish" onclick="finishShopping()">Finalizar pedido <i data-lucide="arrow-right"></i></button>
+        </div>
+    </div>
 </body>
 
 </html>

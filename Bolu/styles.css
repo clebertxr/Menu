@@ -145,8 +145,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .checkout-button svg { width: 17px; }
 .hidden { display: none !important; }
 
-#toast { visibility: hidden; position: fixed; z-index: 80; left: 50%; bottom: 24px; transform: translate(-50%, 10px); background: #27211f; color: white; border-radius: 10px; padding: 13px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.18); opacity: 0; transition: .25s ease; font-size: 13px; }
+#toast { visibility: hidden; position: fixed; z-index: 80; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); width: min(460px, calc(100vw - 32px)); transform: translate(-50%, 10px); background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; box-shadow: 0 14px 40px rgba(39,29,27,.2); opacity: 0; transition: .22s ease; }
 #toast.show { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+.toast-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.toast-summary strong { font-size: 14px; }
+.toast-summary span { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+.toast-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+.toast-actions button { min-height: 42px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.toast-continue { border: 1px solid var(--line); background: white; color: var(--ink); }
+.toast-finish { border: 0; background: var(--wine); color: white; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.toast-finish svg { width: 15px; }
 .empty-cart { height: 100%; min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .empty-cart-icon { width: 76px; height: 76px; border-radius: 50%; background: #f4eee7; display: grid; place-items: center; color: #a99e94; }
 .empty-cart-icon svg { width: 32px; height: 32px; }
@@ -208,4 +216,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .detail-main h3 { font-size: 26px; }
     .detail-footer { padding: 12px 20px 20px; }
     .cart-actions { grid-template-columns: 1fr; }
+    #toast { bottom: calc(12px + env(safe-area-inset-bottom)); padding: 13px; }
+    .toast-summary { align-items: start; flex-direction: column; gap: 3px; }
+    .toast-actions button { min-height: 44px; padding: 0 7px; font-size: 11px; }
 }
