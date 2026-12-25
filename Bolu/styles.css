@@ -86,9 +86,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .product-title-row h3 { margin: 0; font-family: "Fraunces", serif; font-size: 20px; line-height: 1.25; }
 .product-price { flex: 0 0 auto; color: var(--wine); font-weight: 800; font-size: 16px; }
 .product-description { min-height: 42px; margin: 9px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.product-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
 .add-button { width: 100%; height: 44px; border: 1px solid #dfcaca; border-radius: 10px; background: #fffafa; color: var(--wine); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; cursor: pointer; transition: .2s ease; }
 .add-button:hover { background: var(--wine); border-color: var(--wine); color: white; }
 .add-button svg { width: 17px; }
+.customize-button { height: 44px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+.customize-button:hover { border-color: #cda7a0; color: var(--wine); }
 .empty-state { grid-column: 1/-1; border: 1px dashed #d8ccbe; border-radius: 16px; padding: 50px 20px; text-align: center; color: var(--muted); }
 
 .site-footer { background: #271d1b; color: #ddd4cc; }
@@ -123,7 +126,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-main textarea:focus { border-color: #cda7a0; box-shadow: 0 0 0 3px rgba(159,29,32,.07); }
 .detail-footer { border-top: 1px solid var(--line); padding: 16px 30px; display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
 .quantity-control { height: 48px; border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 36px 40px 36px; align-items: center; }
-.quantity-control button { height: 100%; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.quantity-control button { height: 100%; border: 0; background: none; color: var(--muted); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
 .quantity-control span { text-align: center; font-weight: 800; }
 .detail-add { height: 48px; border: 0; border-radius: 10px; background: var(--wine); color: white; font-weight: 800; cursor: pointer; }
 
@@ -173,7 +176,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .cart-item-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
 .cart-quantity { height: 34px; border: 1px solid var(--line); border-radius: 8px; display: grid; grid-template-columns: 32px 32px 32px; align-items: center; }
 .cart-quantity button { height: 100%; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-.cart-quantity button svg { width: 14px; }
+.cart-quantity button { font-size: 16px; font-weight: 700; }
 .cart-quantity span { text-align: center; font-size: 12px; font-weight: 800; }
 .remove-button { border: 0; background: none; color: #a64b4d; display: flex; align-items: center; gap: 4px; font-size: 11px; cursor: pointer; }
 .remove-button svg { width: 14px; }

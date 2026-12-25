@@ -388,10 +388,15 @@ function renderProducts() {
                                 <span class="product-price">R$ ${product.price.toFixed(2)}</span>
                             </div>
                             <p class="product-description">${product.description}</p>
-                            <button type="button" onclick="addToCart(${product.id}, 1, '')" class="add-button" aria-label="Adicionar ${product.name} ao pedido">
-                                <i data-lucide="plus"></i>
-                                <span>Adicionar</span>
-                            </button>
+                            <div class="product-actions">
+                                <button type="button" onclick="addToCart(${product.id}, 1, '')" class="add-button" aria-label="Adicionar ${product.name} ao pedido">
+                                    <i data-lucide="plus"></i>
+                                    <span>Adicionar</span>
+                                </button>
+                                <button type="button" onclick="openProductDetails(${product.id})" class="customize-button" aria-label="Personalizar ${product.name}">
+                                    Personalizar
+                                </button>
+                            </div>
                         </div>
                     </article>
                 `).join('');
@@ -588,9 +593,9 @@ function renderCartItems() {
                                 ${obsHtml}
                                 <div class="cart-item-actions">
                                     <div class="cart-quantity">
-                                        <button type="button" onclick="updateCartQuantity('${item.cartId}', -1)" aria-label="Diminuir quantidade"><i data-lucide="minus"></i></button>
+                                        <button type="button" onclick="updateCartQuantity('${item.cartId}', -1)" aria-label="Diminuir quantidade">−</button>
                                         <span>${item.quantity}</span>
-                                        <button type="button" onclick="updateCartQuantity('${item.cartId}', 1)" aria-label="Aumentar quantidade"><i data-lucide="plus"></i></button>
+                                        <button type="button" onclick="updateCartQuantity('${item.cartId}', 1)" aria-label="Aumentar quantidade">+</button>
                                     </div>
                                     <button type="button" class="remove-button" onclick="removeFromCart('${item.cartId}')"><i data-lucide="trash-2"></i> Remover</button>
                                 </div>
