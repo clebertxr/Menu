@@ -101,7 +101,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-footer a svg { width: 14px; }
 .footer-bottom { max-width: 1132px; margin: auto; border-top: 1px solid rgba(255,255,255,.09); padding: 18px 0 24px; display: flex; justify-content: space-between; color: #91877f; font-size: 11px; }
 
-.modal-backdrop, #cart-modal { position: fixed; inset: 0; z-index: 50; }
+.modal-backdrop, #product-detail-modal, #cart-modal { position: fixed; inset: 0; z-index: 50; }
 .modal-backdrop { background: rgba(39,33,31,.72); backdrop-filter: blur(5px); }
 .modal-shell { position: relative; z-index: 51; min-height: 100%; display: grid; place-items: center; padding: 24px; pointer-events: none; }
 .detail-modal { pointer-events: auto; width: min(720px, 100%); max-height: 90vh; overflow: hidden; display: grid; grid-template-columns: 44% 56%; background: white; border-radius: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.22); }
