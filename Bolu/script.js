@@ -6,7 +6,7 @@ const products = [
         "price": 25.00,
         "category": "Bolos médios",
         images: [
-            "/Menu/Bolu/img/Bolo de chocolate mesclado/1.jpg"
+            "/Menu/Bolu/img/cenoura-com-chocolate-destaque.png"
         ]
     },
     {
@@ -308,11 +308,31 @@ let cart = [];
 let currentDetailId = null;
 let detailQuantity = 1;
 let activeCategory = 'Todos';
+let searchTerm = '';
+let currentSlideIndex = 0;
+
+function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+    }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
+    products.forEach(product => {
+        product.images = product.images.map(image => {
+            const localImage = image.replace('/Menu/Bolu/', './');
+            return localImage.endsWith('/sem foto.png')
+                ? './img/menu-bolos-sem-foto.png'
+                : localImage;
+        });
+    });
     renderCategories();
     renderProducts();
-    lucide.createIcons();
+    refreshIcons();
+    document.getElementById('product-search').addEventListener('input', event => {
+        searchTerm = event.target.value.trim().toLowerCase();
+        renderProducts();
+    });
 });
 
 // --- Filtro ---
@@ -340,43 +360,48 @@ function filterByCategory(category) {
 // --- Produtos ---
 function renderProducts() {
     const grid = document.getElementById('products-grid');
-    const filteredProducts = activeCategory === 'Todos'
-        ? products
-        : products.filter(p => p.category === activeCategory);
+    const filteredProducts = products.filter(product => {
+        const matchesCategory = activeCategory === 'Todos' || product.category === activeCategory;
+        const matchesSearch = !searchTerm ||
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+    });
 
     if (filteredProducts.length === 0) {
         grid.innerHTML = `
-                    <div class="col-span-full text-center py-10">
-                        <p class="text-gray-500 text-lg">Nenhum produto encontrado nesta categoria.</p>
+                    <div class="empty-state">
+                        <i data-lucide="cake-slice"></i>
+                        <p>Nenhum bolo encontrado para essa busca.</p>
                     </div>
                 `;
     } else {
         grid.innerHTML = filteredProducts.map(product => `
-                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col group animate-in fade-in">
-                        <div class="relative h-48 overflow-hidden cursor-pointer" onclick="openProductDetails(${product.id})">
-                            <img src="${product.images[0]}" alt="${product.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-gray-700 shadow-sm">
-                                ${product.category}
+                    <article class="product-card">
+                        <button type="button" class="product-image" onclick="openProductDetails(${product.id})" aria-label="Ver detalhes de ${product.name}">
+                            <img src="${product.images[0]}" alt="${product.name}">
+                            <span class="product-category">${product.category}</span>
+                        </button>
+                        <div class="product-body">
+                            <div class="product-title-row">
+                                <h3>${product.name}</h3>
+                                <span class="product-price">R$ ${product.price.toFixed(2)}</span>
+                            </div>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-actions">
+                                <button type="button" onclick="addToCart(${product.id}, 1, '')" class="add-button" aria-label="Adicionar ${product.name} ao pedido">
+                                    <i data-lucide="plus"></i>
+                                    <span>Adicionar</span>
+                                </button>
+                                <button type="button" onclick="openProductDetails(${product.id})" class="customize-button" aria-label="Personalizar ${product.name}">
+                                    Personalizar
+                                </button>
                             </div>
                         </div>
-                        
-                        <div class="p-5 flex-1 flex flex-col">
-                            <div class="flex justify-between items-start mb-2 cursor-pointer" onclick="openProductDetails(${product.id})">
-                                <h3 class="text-lg font-bold text-gray-900 leading-tight hover:text-red-600 transition-colors">${product.name}</h3>
-                                <span class="text-lg font-bold text-red-600 whitespace-nowrap ml-2">R$ ${product.price.toFixed(2)}</span>
-                            </div>
-                            
-                            <p class="text-gray-500 text-sm mb-4 line-clamp-2 flex-1 cursor-pointer" onclick="openProductDetails(${product.id})">${product.description}</p>
-
-                            <button onclick="openProductDetails(${product.id})" class="w-full bg-red-50 text-red-600 py-2.5 px-4 rounded-lg font-semibold hover:bg-red-600 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2">
-                                <i data-lucide="plus" class="h-5 w-5"></i>
-                                <span>Adicionar</span>
-                            </button>
-                        </div>
-                    </div>
+                    </article>
                 `).join('');
     }
-    lucide.createIcons();
+    refreshIcons();
 }
 
 // --- Detalhes ---
@@ -405,7 +430,7 @@ function openProductDetails(id) {
     };
 
     document.getElementById('product-detail-modal').classList.remove('hidden');
-    lucide.createIcons();
+    refreshIcons();
 }
 
 function changeSlide(direction) {
@@ -471,9 +496,20 @@ function addToCart(productId, quantity, observation) {
 
 function showToast(message) {
     const toast = document.getElementById('toast');
-    toast.innerText = message;
-    toast.className = "show";
-    setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    document.getElementById('toast-message').innerText = message;
+    document.getElementById('toast-total').innerText = `Total do pedido: R$ ${total.toFixed(2)}`;
+    toast.classList.add('show');
+    refreshIcons();
+}
+
+function dismissToast() {
+    document.getElementById('toast').classList.remove('show');
+}
+
+function finishShopping() {
+    dismissToast();
+    toggleCart(true);
 }
 
 function removeFromCart(cartId) {
@@ -493,6 +529,7 @@ function updateCartQuantity(cartId, delta) {
 function toggleCart(show) {
     const modal = document.getElementById('cart-modal');
     if (show) {
+        dismissToast();
         modal.classList.remove('hidden');
         updateCartUI();
     } else {
@@ -506,9 +543,9 @@ function updateCartUI() {
 
     if (totalItems > 0) {
         badge.innerText = totalItems;
-        badge.classList.remove('hidden');
+        badge.hidden = false;
     } else {
-        badge.classList.add('hidden');
+        badge.hidden = true;
     }
 
     const footer = document.getElementById('cart-footer');
@@ -528,17 +565,11 @@ function renderCartItems() {
 
     if (cart.length === 0) {
         container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center space-y-4">
-                        <div class="bg-gray-100 p-6 rounded-full">
-                            <i data-lucide="shopping-cart" class="h-12 w-12 text-gray-400"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-medium text-gray-900">Seu pedido está vazio</h3>
-                            <p class="text-gray-500 mt-1">Adicione alguns itens deliciosos!</p>
-                        </div>
-                        <button onclick="toggleCart(false)" class="text-red-600 font-semibold hover:text-red-700">
-                            Voltar ao Menu
-                        </button>
+                    <div class="empty-cart">
+                        <span class="empty-cart-icon"><i data-lucide="shopping-bag"></i></span>
+                        <h3>Seu pedido está vazio</h3>
+                        <p>Escolha um bolo para começar.</p>
+                        <button type="button" onclick="toggleCart(false)">Voltar ao cardápio</button>
                     </div>
                 `;
     } else {
@@ -551,29 +582,22 @@ function renderCartItems() {
                 : '';
 
             html += `
-                        <li class="flex py-2 fade-in border-b border-gray-100 pb-4 last:border-0">
-                            <div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                <img src="${item.image}" alt="${item.name}" class="h-full w-full object-cover object-center">
-                            </div>
-                            <div class="ml-4 flex flex-1 flex-col">
-                                <div>
-                                    <div class="flex justify-between text-base font-medium text-gray-900">
-                                        <h3>${item.name}</h3>
-                                        <p class="ml-4">R$ ${(item.price * item.quantity).toFixed(2)}</p>
-                                    </div>
-                                    <p class="mt-1 text-sm text-gray-500">${item.category}</p>
-                                    ${obsHtml}
+                        <li class="cart-item">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                            <div class="cart-item-main">
+                                <div class="cart-item-row">
+                                    <h3>${item.name}</h3>
+                                    <strong>R$ ${(item.price * item.quantity).toFixed(2)}</strong>
                                 </div>
-                                <div class="flex flex-1 items-end justify-between text-sm mt-2">
-                                    <div class="flex items-center border border-gray-300 rounded-lg">
-                                        <button onclick="updateCartQuantity('${item.cartId}', -1)" class="p-1 hover:bg-gray-100 rounded-l-lg transition-colors"><i data-lucide="minus" class="h-4 w-4 text-gray-600"></i></button>
-                                        <span class="px-3 font-medium text-gray-900">${item.quantity}</span>
-                                        <button onclick="updateCartQuantity('${item.cartId}', 1)" class="p-1 hover:bg-gray-100 rounded-r-lg transition-colors"><i data-lucide="plus" class="h-4 w-4 text-gray-600"></i></button>
+                                <p>${item.category}</p>
+                                ${obsHtml}
+                                <div class="cart-item-actions">
+                                    <div class="cart-quantity">
+                                        <button type="button" onclick="updateCartQuantity('${item.cartId}', -1)" aria-label="Diminuir quantidade">−</button>
+                                        <span>${item.quantity}</span>
+                                        <button type="button" onclick="updateCartQuantity('${item.cartId}', 1)" aria-label="Aumentar quantidade">+</button>
                                     </div>
-                                    <button onclick="removeFromCart('${item.cartId}')" class="font-medium text-red-500 hover:text-red-700 flex items-center space-x-1 transition-colors">
-                                        <i data-lucide="trash-2" class="h-4 w-4"></i>
-                                        <span>Remover</span>
-                                    </button>
+                                    <button type="button" class="remove-button" onclick="removeFromCart('${item.cartId}')"><i data-lucide="trash-2"></i> Remover</button>
                                 </div>
                             </div>
                         </li>
@@ -582,7 +606,7 @@ function renderCartItems() {
         html += '</ul>';
         container.innerHTML = html;
     }
-    lucide.createIcons();
+    refreshIcons();
 }
 
 function checkout() {
