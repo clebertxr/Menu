@@ -107,16 +107,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .modal-backdrop, #product-detail-modal, #cart-modal { position: fixed; inset: 0; z-index: 50; }
 .modal-backdrop { background: rgba(39,33,31,.72); backdrop-filter: blur(5px); }
 .modal-shell { position: relative; z-index: 51; min-height: 100%; display: grid; place-items: center; padding: 24px; pointer-events: none; }
-.detail-modal { pointer-events: auto; width: min(720px, 100%); max-height: 90vh; overflow: hidden; display: grid; grid-template-columns: 44% 56%; background: white; border-radius: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.22); }
-.detail-image { position: relative; min-height: 520px; background: #eee5dc; }
+.detail-modal { pointer-events: auto; width: min(720px, 100%); height: min(720px, calc(100vh - 32px)); max-height: calc(100vh - 32px); min-height: 0; overflow: hidden; display: grid; grid-template-columns: 44% 56%; background: white; border-radius: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.22); }
+.detail-image { position: relative; min-height: 0; background: #eee5dc; }
 .detail-image img { width: 100%; height: 100%; object-fit: cover; }
 .detail-controls { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px; pointer-events: none; }
 .detail-controls button, .detail-close { pointer-events: auto; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
 .detail-controls svg { width: 18px; }
 .detail-close { position: absolute; right: 14px; top: 14px; z-index: 2; }
 .detail-close svg { width: 18px; }
-.detail-content { min-height: 520px; display: flex; flex-direction: column; }
-.detail-main { flex: 1; padding: 34px 30px 20px; }
+.detail-content { min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+.detail-main { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 34px 30px 20px; }
 .detail-category { color: var(--wine); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .detail-main h3 { margin: 8px 0 6px; font-family: "Fraunces", serif; font-size: 30px; line-height: 1.1; }
 .detail-price { color: var(--wine); font-size: 20px; font-weight: 800; }
@@ -124,7 +124,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-main label { display: block; margin-bottom: 8px; color: #514943; font-size: 12px; font-weight: 800; }
 .detail-main textarea { width: 100%; height: 80px; resize: none; border: 1px solid var(--line); border-radius: 10px; background: #fcfaf7; padding: 11px 12px; outline: none; font-size: 13px; }
 .detail-main textarea:focus { border-color: #cda7a0; box-shadow: 0 0 0 3px rgba(159,29,32,.07); }
-.detail-footer { border-top: 1px solid var(--line); padding: 16px 30px; display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
+.detail-footer { flex: 0 0 auto; border-top: 1px solid var(--line); padding: 16px 30px; display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
 .quantity-control { height: 48px; border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 36px 40px 36px; align-items: center; }
 .quantity-control button { height: 100%; border: 0; background: none; color: var(--muted); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
 .quantity-control span { text-align: center; font-weight: 800; }
@@ -212,10 +212,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .footer-inner > div:first-child { grid-column: auto; }
     .footer-bottom { margin: 0 20px; }
     .modal-shell { align-items: end; padding: 0; }
-    .detail-modal { width: 100%; max-height: 92vh; grid-template-columns: 1fr; border-radius: 20px 20px 0 0; overflow-y: auto; }
+    .detail-modal { width: 100%; height: auto; max-height: 92vh; grid-template-columns: 1fr; border-radius: 20px 20px 0 0; overflow-y: auto; }
     .detail-image { min-height: 300px; height: 300px; }
-    .detail-content { min-height: 0; }
-    .detail-main { padding: 22px 20px 16px; }
+    .detail-content { min-height: 0; overflow: visible; }
+    .detail-main { min-height: 0; flex: 0 0 auto; overflow: visible; padding: 22px 20px 16px; }
     .detail-main h3 { font-size: 26px; }
     .detail-footer { padding: 12px 20px 20px; }
     .cart-actions { grid-template-columns: 1fr; }
